@@ -1,0 +1,14 @@
+{
+  "mcpServers": {
+    "wevora": {
+      "command": "node",
+      "args": [
+        "<ABSOLUTE_PATH_TO_REPO>/packages/mcp-server/dist/cli.js"
+      ],
+      "env": {
+        "WEVORA_API_TOKEN": "<COPY_THE_TOKEN_FROM_YOUR_OFFICIAL_WEVORA_API_APP>",
+        "WEVORA_API_URL": "http://127.0.0.1:5033"
+      }
+    }
+  }
+}

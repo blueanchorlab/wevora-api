@@ -1,0 +1,32 @@
+name: ci
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+      - name: Use Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: 24
+          cache: npm
+      - name: Install locked dependencies
+        run: npm ci
+      - name: Build SDK and MCP
+        run: npm run build
+      - name: Validate OpenAPI contract
+        run: npm run validate:openapi
+      - name: Run synthetic contract, SDK and MCP tests
+        run: npm test
+      - name: Smoke-test the self-contained mock quickstart
+        run: node examples/quickstart.mjs --mock

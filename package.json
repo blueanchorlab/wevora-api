@@ -1,0 +1,27 @@
+{
+  "name": "wevora-agent-kit",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Open integration layer for WeVora API: OpenAPI 3.1 contract, TypeScript SDK, MCP bridge and a synthetic mock server.",
+  "license": "Apache-2.0",
+  "type": "module",
+  "engines": {
+    "node": ">=20.19.0"
+  },
+  "workspaces": [
+    "packages/*"
+  ],
+  "scripts": {
+    "build": "npm run build -w wevora-agent-sdk && npm run build -w wevora-mcp",
+    "mock": "node packages/mock-api/src/cli.mjs",
+    "mcp": "node packages/mcp-server/dist/cli.js",
+    "validate:openapi": "node scripts/validate-openapi.mjs",
+    "test": "npm run build && npm run validate:openapi && node scripts/run-tests.mjs",
+    "test:live-mock": "npm run build && node examples/quickstart.mjs --mock"
+  },
+  "devDependencies": {
+    "@types/node": "^24.0.0",
+    "typescript": "^5.9.3",
+    "yaml": "^2.9.1"
+  }
+}

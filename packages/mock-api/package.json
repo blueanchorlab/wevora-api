@@ -1,0 +1,15 @@
+{
+  "name": "wevora-mock-api",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Synthetic local mock of the WeVora API contract for offline development and tests.",
+  "license": "Apache-2.0",
+  "type": "module",
+  "main": "./src/server.mjs",
+  "bin": {
+    "wevora-mock-api": "./src/cli.mjs"
+  },
+  "scripts": {
+    "start": "node src/cli.mjs"
+  }
+}

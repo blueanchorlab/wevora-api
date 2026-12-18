@@ -1,0 +1,8 @@
+blank_issues_enabled: false
+contact_links:
+  - name: Official WeVora API product, download and Pro plans
+    url: https://wevora.me/wevora-api/?utm_source=github&utm_medium=issue_template&utm_campaign=contact
+    about: Compatibility, pricing, purchase, refunds and official application support are handled through the official site.
+  - name: Security contact (until GitHub private reporting is enabled)
+    url: https://wevora.me/#contact
+    about: Ask for a private security channel. Do not post exploit details or real user data publicly.

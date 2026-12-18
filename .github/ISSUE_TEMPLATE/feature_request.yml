@@ -1,0 +1,44 @@
+name: Feature request
+description: Suggest an integration, SDK, docs or MCP improvement.
+title: "[feature] "
+labels: [enhancement]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        This repository is the **open integration layer**, not the official engine source. Requests for closed-engine internals, license bypasses, database decryption, native binaries, write/sending tools, scraping or unauthorized access are out of scope.
+  - type: textarea
+    id: problem
+    attributes:
+      label: Problem to solve
+      description: Who is blocked, and what would a good outcome look like?
+    validations:
+      required: true
+  - type: textarea
+    id: proposal
+    attributes:
+      label: Proposed change
+    validations:
+      required: true
+  - type: dropdown
+    id: component
+    attributes:
+      label: Component
+      options:
+        - SDK (TypeScript)
+        - MCP server
+        - Mock API
+        - OpenAPI contract
+        - Docs / examples
+        - Other
+    validations:
+      required: true
+  - type: checkboxes
+    id: scope
+    attributes:
+      label: Scope confirmation
+      options:
+        - label: This request is for the open, read-only integration layer and does not ask for closed engine code or license bypasses.
+          required: true
+        - label: I have not included real user data, tokens or credentials.
+          required: true

@@ -1,0 +1,167 @@
+<div align="center">
+
+# WeVora Agent Kit
+
+**把经你授权的本地数据，安全地接给 AI Agent。**
+
+[官网](https://wevora.me/wevora-api/?utm_source=github&utm_medium=readme&utm_campaign=open_source) · [官方下载](https://wevora.me/download/?utm_source=github&utm_medium=readme&utm_campaign=download) · [Pro 方案](https://wevora.me/wevora-api/?utm_source=github&utm_medium=readme&utm_campaign=pro#tier-title) · [快速开始](#快速开始)
+
+`Apache-2.0` · `OpenAPI 3.1` · `TypeScript SDK` · `MCP` · `local-first`
+
+</div>
+
+---
+
+WeVora Agent Kit 是 [WeVora API](https://wevora.me/wevora-api/?utm_source=github&utm_medium=readme&utm_campaign=open_source) 的**开放集成层**。它用一份明确的接口契约、一个零运行时依赖的 TypeScript SDK、一个本机 MCP stdio 连接器和一套合成数据的 mock server，让 AI 工具与脚本通过 `http://127.0.0.1:5033/api/v1` 读取经你授权访问的本地数据。
+
+**本仓库开源的是 SDK、接口契约、MCP 连接器、示例和 mock。** 官方 WeVora API 的本地数据引擎、原生组件、许可证与支付逻辑不在本仓库中，仍是闭源商业软件；基础能力可长期免费使用，高价值功能按 **Pro 订阅**提供。**这不是 WeVora API 引擎源码的仓库。**
+
+## 30 秒跑起来（不需要微信或任何真实数据）
+
+环境：Node.js 20.19+（推荐 24 LTS）与 npm。Windows、macOS、Linux 均可运行本仓库的开发工具。
+
+```bash
+git clone <PUBLIC_REPO_URL> wevora-agent-kit
+cd wevora-agent-kit
+npm install
+npm run build
+node examples/quickstart.mjs --mock
+```
+
+`--mock` 会临时启动一个只监听 `127.0.0.1` 的合成 API（随机端口），跑完自动关闭。它不读取微信、不需要 token、不访问外网。也可以分两个终端运行：
+
+```bash
+# 终端 A：启动 mock API，默认 http://127.0.0.1:5199，合成数据，tier=pro
+npm run mock
+
+# 终端 B（PowerShell）：连上这个 mock
+$env:WEVORA_API_URL = "http://127.0.0.1:5199"
+$env:WEVORA_API_TOKEN = "wevora_demo_token"
+node examples/quickstart.mjs
+```
+
+想体验免费档的 `PRO_REQUIRED`？终端 A 改成 `npm run mock -- --tier free`。
+
+`wevora_demo_token` 只是本地 mock 的公开演示 token，**绝不要用于真实 WeVora API 或提交进配置仓库**。完整步骤见 [docs/quickstart.md](docs/quickstart.md)。
+
+## 接入官方 WeVora API
+
+1. 从[官网下载页](https://wevora.me/download/?utm_source=github&utm_medium=readme&utm_campaign=download)安装官方 WeVora API，按应用引导连接本机数据。
+2. 在官方应用里复制本机的 API Token（每个安装实例独立）。
+3. 把 Token 放进**你本机的环境变量或 MCP 客户端配置**，不要提交到 Git。
+
+```powershell
+# PowerShell 当前会话；真实连接默认用官方应用 http://127.0.0.1:5033（可省略 WEVORA_API_URL）
+$env:WEVORA_API_TOKEN = "<从官方应用复制的 token>"
+node examples/quickstart.mjs
+```
+
+```ts
+import { WevoraApiError, WevoraClient } from "wevora-agent-sdk";
+
+const client = new WevoraClient({
+  // baseUrl 默认 http://127.0.0.1:5033；只接受回环地址
+  token: process.env.WEVORA_API_TOKEN,
+});
+
+const sessions = await client.listSessions({ limit: 20, type: "person,group" });
+console.log(`找到 ${sessions.total} 个会话`);
+
+try {
+  const moments = await client.getSnsTimeline({ limit: 10 });
+  console.log(moments.data.length);
+} catch (error) {
+  if (error instanceof WevoraApiError && error.isUpgradeRequired) {
+    console.log("这是 Pro 功能；基础消息读取不受影响。", error.featureName);
+  } else {
+    throw error;
+  }
+}
+```
+
+SDK 目前从本仓库源码构建（`packages/sdk-ts/dist`）。首发时 npm 包名为 `wevora-agent-sdk` 与 `wevora-mcp`；若 npm 上尚不可见，请使用上面的源码构建方式。
+
+## 用 MCP 接入 AI 客户端
+
+官方 API 应用启动后，MCP 客户端配置（Claude Desktop、Cursor、ZCode、DeepSeek Harness 等支持 stdio MCP 的客户端）：
+
+```jsonc
+{
+  "mcpServers": {
+    "wevora": {
+      "command": "node",
+      "args": ["<ABSOLUTE_PATH_TO_REPO>/packages/mcp-server/dist/cli.js"],
+      "env": {
+        "WEVORA_API_TOKEN": "<your local WeVora API token>"
+        // 可选：WEVORA_API_URL 默认 http://127.0.0.1:5033；WEVORA_TIMEOUT_MS 默认 30000
+      }
+    }
+  }
+}
+```
+
+需要先在本仓库运行 `npm install && npm run build`。[examples/mcp-config.example.json](examples/mcp-config.example.json) 是同一份模板。
+
+**14 个只读 MCP 工具**：`wevora_health`、`wevora_status`、`wevora_features`、`wevora_list_sessions`、`wevora_get_messages`、`wevora_search_messages`、`wevora_list_contacts`、`wevora_get_group_members`、`wevora_get_profile`、`wevora_get_media`、`wevora_export_conversation`、`wevora_get_stats`、`wevora_get_sns`、`wevora_get_sns_stats`。详细参数与权限说明见 [docs/mcp.md](docs/mcp.md)。
+
+MCP 连接器在请求成功后，把返回内容交给你的 AI 客户端。**连接器不读取数据库、不上传数据到 WeVora 的服务器；但你的 AI 客户端可能按它自己的隐私设置把工具结果发给所选模型提供商。** 请只使用你信任的客户端，并在发送敏感内容前了解其数据处理方式。
+
+## 免费 vs Pro（当前官网口径）
+
+| 能力 | Community | Pro |
+|---|---:|---:|
+| 基础消息：文字 / 图片 / 视频 / 文件 / 语音 / 表情等 | ✓ | ✓ |
+| 会话、联系人、群成员、账号资料 | ✓ | ✓ |
+| 图片按 md5 获取、单会话关键词搜索、基础 SSE 实时推送 | ✓ | ✓ |
+| 朋友圈时间线与发帖统计 | — | ✓ |
+| 合并转发 / 笔记 / 引用完整内容 | — | ✓ |
+| 链接卡片、小程序、视频号 | — | ✓ |
+| 跨会话搜索、结构化导出、批量与统计 | — | ✓ |
+
+> 以 [官网定价区](https://wevora.me/wevora-api/?utm_source=github&utm_medium=readme&utm_campaign=pricing#tier-title) 与运行中的 `GET /api/v1/features` 为准。未上线功能不写入本表。免费档不是倒计时：没有 Pro 订阅时基础接口正常返回，进阶接口返回 HTTP 403 + `PRO_REQUIRED`，不会因为没订阅就让基础能力报错。
+
+Pro 的功能位在闭源官方 API 进程中校验；本仓库不含这些实现或绕过它们的代码。SDK/MCP 只负责把服务端的结构化响应或 `PRO_REQUIRED` 提示清楚地带给调用方。
+
+## 这里有什么 / 没有什么
+
+| 本仓库（Apache-2.0，真正开源） | 官方 WeVora API 应用（闭源） |
+|---|---|
+| `spec/openapi.yaml` — OpenAPI 3.1 公开 HTTP 契约 | 本地数据库只读引擎、WCDB/密钥原生组件 |
+| `packages/sdk-ts` — TypeScript 客户端与类型 | 官方签名安装包、托盘 UI、自动更新 |
+| `packages/mcp-server` — MCP stdio 连接器 | Pro 功能实现、许可证、支付服务 |
+| `packages/mock-api` — 合成数据 mock、离线测试 | 官方分发、兼容性修复与售后 |
+| `examples`、`docs`、`test` | — |
+
+本仓库是独立编写的集成层，不包含 WeFlow/WeVora 引擎的衍生源码、原生 DLL、许可证签名私钥或支付凭据。我们不会接受解密/绕过授权/读取未授权账号数据的贡献。[SECURITY.md](SECURITY.md) 与 [TRADEMARK.md](TRADEMARK.md) 说明了安全报告与品牌使用边界。
+
+## 开发者命令
+
+```bash
+npm install                 # 安装工作区开发依赖
+npm run build               # tsc 构建 SDK 与 MCP 到各自 dist/
+npm run validate:openapi    # 解析并自检 spec/openapi.yaml
+npm run test                # build + OpenAPI lint + mock/SDK/MCP 全套测试
+npm run mock                # 合成 data API，默认 127.0.0.1:5199
+npm run test:live-mock      # 自包含的 quickstart 演示
+```
+
+`npm run mock -- --help` 可查看参数：`--port`、`--tier pro|free`、`--token`。mock 只绑定 `127.0.0.1`，拒绝 query token，全部测试数据为合成内容。
+
+## 文档索引
+
+- [快速开始](docs/quickstart.md)
+- [架构与开源边界](docs/architecture.md)
+- [API 契约与错误模型](docs/api.md)
+- [MCP 接入与工具](docs/mcp.md)
+- [发布前清单](docs/launch-checklist.md)（维护者）
+- [变更记录](CHANGELOG.md) · [贡献指南](CONTRIBUTING.md) · [安全政策](SECURITY.md) · [行为准则](CODE_OF_CONDUCT.md) · [商标政策](TRADEMARK.md)
+
+## 许可证
+
+本仓库的代码、OpenAPI 契约、文档和 mock 采用 [Apache License 2.0](https://www.apache.org/licenses/LICENSE-2.0)（副本见 [LICENSE](LICENSE)）。官方 WeVora 应用的安装包、闭源引擎与 Pro 功能适用其自身商业条款，不因本仓库的 Apache-2.0 许可而变为开源或免费。WeVora 名称、标识与官方产品不随 Apache-2.0 授权，详见 [TRADEMARK.md](TRADEMARK.md)。
+
+## 官方链接（带 UTM，便于官网统计 GitHub 导流）
+
+- 官网：<https://wevora.me/wevora-api/?utm_source=github&utm_medium=readme&utm_campaign=open_source>
+- 官方下载：<https://wevora.me/download/?utm_source=github&utm_medium=readme&utm_campaign=download>
+- Pro 方案：<https://wevora.me/wevora-api/?utm_source=github&utm_medium=readme&utm_campaign=pro#tier-title>

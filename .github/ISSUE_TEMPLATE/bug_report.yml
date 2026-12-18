@@ -1,0 +1,59 @@
+name: Bug report
+description: Report a reproducible problem in the open SDK, MCP bridge, mock or docs.
+title: "[bug] "
+labels: [bug]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        **Security issue? Do not post details here.** Use GitHub private vulnerability reporting; see SECURITY.md.
+
+        **Never paste real chat content, contact details, tokens, customer data or screenshots of private conversations.** Use the synthetic mock data (`wevora_demo_token`) when possible.
+  - type: textarea
+    id: what
+    attributes:
+      label: What happened?
+      description: Describe the problem and impact, with the exact command or tool call.
+    validations:
+      required: true
+  - type: textarea
+    id: expected
+    attributes:
+      label: What did you expect?
+    validations:
+      required: true
+  - type: input
+    id: versions
+    attributes:
+      label: Versions and environment
+      placeholder: "agent-kit 0.1.0 / Node 24.x / Windows 11 / official WeVora API version"
+    validations:
+      required: true
+  - type: dropdown
+    id: component
+    attributes:
+      label: Component
+      options:
+        - SDK (TypeScript)
+        - MCP server
+        - Mock API
+        - OpenAPI contract
+        - Docs / examples
+        - Website link (official site)
+        - Other / not sure
+    validations:
+      required: true
+  - type: textarea
+    id: reproduce
+    attributes:
+      label: Minimal reproduction
+      description: Synthetic fixture or command. Redact anything sensitive.
+    validations:
+      required: true
+  - type: checkboxes
+    id: safety
+    attributes:
+      label: Data safety
+      options:
+        - label: I confirm this report contains no real chat content, tokens, credentials, private contact details or customer data.
+          required: true

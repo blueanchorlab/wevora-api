@@ -1,0 +1,13 @@
+WeVora Agent Kit
+Copyright 2026 WeVora contributors
+
+This repository is an independent integration layer for the official WeVora API.
+It is licensed under the Apache License, Version 2.0 (see LICENSE).
+
+It does not include, sublicense, or redistribute the WeVora application's local
+data engine, native database/key components, license signing keys, payment
+services, or any WeFlow-derived source code or binaries. The official WeVora
+application and its Pro features remain subject to their own terms.
+
+WeVora and the WeVora logo are trademarks of their respective owner. See
+TRADEMARK.md.
