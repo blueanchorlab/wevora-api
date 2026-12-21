@@ -5,7 +5,7 @@ Thanks for helping improve the open integration layer! Contributions are welcome
 ## Scope and red lines
 
 - **Read-only.** This repository exposes GET tools only. Do not add message sending, database writes, account login, friend requests, scraping or automation of WeChat actions.
-- **No engine code or binaries.** Do not submit WeFlow/WeVora-derived source, WCDB/`wx_key.dll` or other native libraries, license bypasses, extraction tools for unauthorized accounts, signing keys, payment/admin credentials or real user data.
+- **No product code, binaries or credentials.** Do not submit official product source, native libraries, license bypasses, extraction tools for unauthorized accounts, signing/payment credentials or real user data.
 - **Synthetic fixtures only.** Use fake names, wxids, tokens and messages in tests, issues and screenshots. Never paste real chat content, tokens or customer data.
 - **Do not break the boundary.** Pro logic, entitlement enforcement and the official engine live in the closed-source app. The public SDK/MCP may display and classify server responses but must not implement license bypasses or copy private algorithms.
 

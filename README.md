@@ -1,5 +1,7 @@
 <div align="center">
 
+<img src="assets/wevora-api-icon.webp" width="112" height="112" alt="WeVora API 图标">
+
 # WeVora Agent Kit
 
 **把经你授权的本地数据，安全地接给 AI Agent。**
@@ -142,7 +144,7 @@ npm run test:live-mock      # 自包含的 quickstart 演示
 ## 文档索引
 
 - [快速开始](docs/quickstart.md)
-- [架构与开源边界](docs/architecture.md)
+- [架构与范围说明](docs/architecture.md)
 - [API 契约与错误模型](docs/api.md)
 - [MCP 接入与工具](docs/mcp.md)
 - [发布前清单](docs/launch-checklist.md)（维护者）
