@@ -1,6 +1,6 @@
 # 发布前清单（维护者）
 
-本文件是 2026-12-18 构建的 v0.1.0 首发候选清单。仓库、SDK、MCP、mock、OpenAPI、测试与官网接入源码已完成；**下列外部发布动作尚未执行**，因为需要你的 GitHub 账户/组织名与域名发布权限。
+本文件是 v0.1.0 首发清单。仓库、SDK、MCP、mock、OpenAPI、测试与官网接入源码已完成；发布目标是 `https://github.com/blueanchorlab/wevora-api`。
 
 ## 0. 发布边界（先读）
 
@@ -11,7 +11,7 @@
 
 ## 1. GitHub：创建公开仓库
 
-1. 选定**官方 GitHub 组织/账号**并创建仓库，建议名 `wevora-agent-kit`。不要用个人临时小号；官网互链的应是长期官方身份。
+1. 发布目标：`blueanchorlab/wevora-api`。该账号用于独立开源身份；官网互链前确认该账号会长期维护，后续可考虑迁移到正式组织。
 2. 把仓库的 About → Website 设为 `https://wevora.me/wevora-api/`；Description 建议：
    `Open SDK, MCP bridge, OpenAPI contract and synthetic mock for the local WeVora API (Apache-2.0).`
 3. Topics 建议：`mcp`, `model-context-protocol`, `openapi`, `typescript-sdk`, `local-first`, `ai-agents`, `wechat`, `wevora`。不要加误导性的“全开源/腾讯官方”标签。
@@ -21,7 +21,7 @@
    git init -b main
    git add .
    git commit -s -m "feat: initial open integration layer v0.1.0"
-   git remote add origin https://github.com/<OFFICIAL_ORG>/wevora-agent-kit.git
+   git remote add origin git@github.com:blueanchorlab/wevora-api.git
    git push -u origin main
    ```
 6. 发布前最后检查：
@@ -35,7 +35,7 @@
 
 1. 在 GitHub Releases 发布 `v0.1.0`，链接官网下载页/使用问题入口。不要在此处放真实客户截图。
 2. 把实际仓库 URL 写进官网源码的 `wevora-site/src/site-config.js` 的 `WEVORA_OPEN_SOURCE_REPO_URL`（见第 4 节）；未设置时页面会如实显示“开源仓库准备中”，不会给出假链接。
-3. 确认 GitHub About Website、README UTM、官网链接互相一致。检查 README 中 `<PUBLIC_REPO_URL>` 占位是否已替换成真实 clone 地址。
+3. 确认 GitHub About Website、README UTM、官网链接互相一致。README 和快速开始中的 clone 地址必须保持为 `https://github.com/blueanchorlab/wevora-api.git`。
 4. 官网/README 的对外口径：
    - 官网标题可用“开源集成层 / Open integration”；不要写“WeVora API 完全开源”。
    - 说明 SDK、MCP、OpenAPI、mock 在 Apache-2.0 下可自由使用/修改/分发；官方应用、本地引擎、Pro 功能与订阅另行收费。

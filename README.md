@@ -21,8 +21,8 @@ WeVora Agent Kit 是 [WeVora API](https://wevora.me/wevora-api/?utm_source=githu
 环境：Node.js 20.19+（推荐 24 LTS）与 npm。Windows、macOS、Linux 均可运行本仓库的开发工具。
 
 ```bash
-git clone <PUBLIC_REPO_URL> wevora-agent-kit
-cd wevora-agent-kit
+git clone https://github.com/blueanchorlab/wevora-api.git wevora-api
+cd wevora-api
 npm install
 npm run build
 node examples/quickstart.mjs --mock

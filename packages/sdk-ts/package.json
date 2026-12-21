@@ -5,6 +5,14 @@
   "license": "Apache-2.0",
   "type": "module",
   "homepage": "https://wevora.me/wevora-api/?utm_source=github&utm_medium=package&utm_campaign=sdk",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/blueanchorlab/wevora-api.git",
+    "directory": "packages/sdk-ts"
+  },
+  "bugs": {
+    "url": "https://github.com/blueanchorlab/wevora-api/issues"
+  },
   "main": "./dist/index.js",
   "types": "./dist/index.d.ts",
   "exports": {

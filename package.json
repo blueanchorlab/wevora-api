@@ -4,6 +4,14 @@
   "private": true,
   "description": "Open integration layer for WeVora API: OpenAPI 3.1 contract, TypeScript SDK, MCP bridge and a synthetic mock server.",
   "license": "Apache-2.0",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/blueanchorlab/wevora-api.git"
+  },
+  "bugs": {
+    "url": "https://github.com/blueanchorlab/wevora-api/issues"
+  },
+  "homepage": "https://wevora.me/wevora-api/",
   "type": "module",
   "engines": {
     "node": ">=20.19.0"

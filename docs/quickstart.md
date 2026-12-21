@@ -8,8 +8,8 @@
 
 ```bash
 # 在 GitHub 仓库页面点击 Code 获取 HTTPS/SSH 地址，然后：
-git clone <PUBLIC_REPO_URL> wevora-agent-kit
-cd wevora-agent-kit
+git clone https://github.com/blueanchorlab/wevora-api.git wevora-api
+cd wevora-api
 npm install
 npm run build
 npm test
