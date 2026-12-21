@@ -14,7 +14,7 @@
 
 WeVora Agent Kit 是 [WeVora API](https://wevora.me/wevora-api/?utm_source=github&utm_medium=readme&utm_campaign=open_source) 的**开放集成层**。它用一份明确的接口契约、一个零运行时依赖的 TypeScript SDK、一个本机 MCP stdio 连接器和一套合成数据的 mock server，让 AI 工具与脚本通过 `http://127.0.0.1:5033/api/v1` 读取经你授权访问的本地数据。
 
-**本仓库开源的是 SDK、接口契约、MCP 连接器、示例和 mock。** 官方 WeVora API 的本地数据引擎、原生组件、许可证与支付逻辑不在本仓库中，仍是闭源商业软件；基础能力可长期免费使用，高价值功能按 **Pro 订阅**提供。**这不是 WeVora API 引擎源码的仓库。**
+本仓库提供开放集成层及其示例、测试和文档；官方 WeVora API 应用与 Pro 服务由 WeVora 官方维护。**本仓库不是 WeVora API 引擎源码仓库。**
 
 ## 30 秒跑起来（不需要微信或任何真实数据）
 
@@ -120,19 +120,11 @@ MCP 连接器在请求成功后，把返回内容交给你的 AI 客户端。**�
 
 > 以 [官网定价区](https://wevora.me/wevora-api/?utm_source=github&utm_medium=readme&utm_campaign=pricing#tier-title) 与运行中的 `GET /api/v1/features` 为准。未上线功能不写入本表。免费档不是倒计时：没有 Pro 订阅时基础接口正常返回，进阶接口返回 HTTP 403 + `PRO_REQUIRED`，不会因为没订阅就让基础能力报错。
 
-Pro 的功能位在闭源官方 API 进程中校验；本仓库不含这些实现或绕过它们的代码。SDK/MCP 只负责把服务端的结构化响应或 `PRO_REQUIRED` 提示清楚地带给调用方。
+Pro 能力由官方服务提供；本仓库不包含其实现。SDK/MCP 只负责把服务端的结构化响应或 `PRO_REQUIRED` 提示清楚地带给调用方。
 
-## 这里有什么 / 没有什么
+## 范围说明
 
-| 本仓库（Apache-2.0，真正开源） | 官方 WeVora API 应用（闭源） |
-|---|---|
-| `spec/openapi.yaml` — OpenAPI 3.1 公开 HTTP 契约 | 本地数据库只读引擎、WCDB/密钥原生组件 |
-| `packages/sdk-ts` — TypeScript 客户端与类型 | 官方签名安装包、托盘 UI、自动更新 |
-| `packages/mcp-server` — MCP stdio 连接器 | Pro 功能实现、许可证、支付服务 |
-| `packages/mock-api` — 合成数据 mock、离线测试 | 官方分发、兼容性修复与售后 |
-| `examples`、`docs`、`test` | — |
-
-本仓库是独立编写的集成层，不包含 WeFlow/WeVora 引擎的衍生源码、原生 DLL、许可证签名私钥或支付凭据。我们不会接受解密/绕过授权/读取未授权账号数据的贡献。[SECURITY.md](SECURITY.md) 与 [TRADEMARK.md](TRADEMARK.md) 说明了安全报告与品牌使用边界。
+本仓库只包含开放集成层及其示例、测试和文档；官方 WeVora API 应用及商业服务不在本仓库中。安全报告与品牌使用边界见 [SECURITY.md](SECURITY.md) 与 [TRADEMARK.md](TRADEMARK.md)。
 
 ## 开发者命令
 
