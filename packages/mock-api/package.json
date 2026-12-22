@@ -1,13 +1,40 @@
 {
   "name": "wevora-mock-api",
   "version": "0.1.0",
-  "private": true,
-  "description": "Synthetic local mock of the WeVora API contract for offline development and tests.",
+  "description": "Synthetic local mock of the WeVora API contract for offline development, demos and tests (no WeChat, no token, 127.0.0.1 only).",
+  "keywords": [
+    "wevora",
+    "mock-api",
+    "mcp",
+    "wechat",
+    "local-first",
+    "ai-agents",
+    "test-fixture"
+  ],
   "license": "Apache-2.0",
   "type": "module",
+  "homepage": "https://wevora.me/wevora-api/?utm_source=github&utm_medium=package&utm_campaign=mock-api",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/blueanchorlab/wevora-api.git",
+    "directory": "packages/mock-api"
+  },
+  "bugs": {
+    "url": "https://github.com/blueanchorlab/wevora-api/issues"
+  },
   "main": "./src/server.mjs",
   "bin": {
     "wevora-mock-api": "./src/cli.mjs"
+  },
+  "files": [
+    "src",
+    "LICENSE"
+  ],
+  "engines": {
+    "node": ">=20.19.0"
+  },
+  "publishConfig": {
+    "access": "public"
   },
   "scripts": {
     "start": "node src/cli.mjs"

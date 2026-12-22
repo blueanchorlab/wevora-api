@@ -2,6 +2,21 @@
 
 All notable changes are documented here. Format inspired by Keep a Changelog; versions follow SemVer.
 
+## [Unreleased]
+
+### Added
+
+- `wevora-mcp --mock`: zero-config synthetic-data mode (starts `wevora-mock-api` in-process on loopback, serves the same 14 tools; no WeChat, no token). End-to-end stdio test added (`test/mcp-cli-mock.test.mjs`).
+- `AGENTS.md`: repository conventions for coding agents (read-only, loopback-only, token hygiene, required checks).
+- `llms.txt`: canonical machine-readable project summary for AI crawlers.
+- `docs/for-ai-agents.md`: task-oriented integration guide for agents, including `PRO_REQUIRED` handling and human-readable explanations.
+- `server.json` + `mcpName` on `wevora-mcp` for MCP registry publication; npm publish metadata (`keywords`, `publishConfig.access=public`) on `wevora-mcp`, `wevora-agent-sdk` and `wevora-mock-api` (the latter is no longer `private`).
+- `README.en.md` (English first screen) linked from `README.md`; README MCP section now documents `npx` install and `--mock`.
+
+### Changed
+
+- `wevora-mcp` now depends on `wevora-mock-api` (used only by `--mock`); `--help` prints usage.
+
 ## [0.1.0] — 2026-12-18
 
 Initial v0.1.0 candidate of the independent open integration layer.

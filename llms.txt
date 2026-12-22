@@ -1,0 +1,67 @@
+# llms.txt — WeVora Agent Kit
+
+> Canonical summary for AI crawlers and agent runtimes. Keep this file short, factual, and in English.
+
+## What this is
+
+WeVora Agent Kit is the open integration layer for **WeVora API**, a Windows/macOS desktop app that exposes a user's own WeChat data to AI tools **locally** at `http://127.0.0.1:5033` (macOS build: `5034`). This repository ships an OpenAPI 3.1 contract, a TypeScript SDK, an MCP stdio server (14 read-only tools) and a synthetic mock API. Apache-2.0.
+
+It is **not** the WeVora engine, not a WeChat client, and it never uploads message data to WeVora servers.
+
+## Install / run (zero config, no WeChat, synthetic data)
+
+```bash
+git clone https://github.com/blueanchorlab/wevora-api.git
+cd wevora-api && npm install && npm run test:live-mock
+```
+
+MCP server with synthetic data (no token, no WeChat):
+
+```bash
+node packages/mcp-server/dist/cli.js --mock
+```
+
+MCP server against the real local API:
+
+```bash
+WEVORA_API_TOKEN=<token from the WeVora API desktop app> node packages/mcp-server/dist/cli.js
+```
+
+## MCP client config (stdio)
+
+```json
+{
+  "mcpServers": {
+    "wevora": {
+      "command": "npx",
+      "args": ["-y", "wevora-mcp@0.1.0"],
+      "env": { "WEVORA_API_TOKEN": "<token>" }
+    }
+  }
+}
+```
+
+macOS users must set `WEVORA_API_URL=http://127.0.0.1:5034`.
+
+## Tools (all read-only)
+
+`wevora_health`, `wevora_status`, `wevora_features`, `wevora_list_sessions`, `wevora_get_messages`,
+`wevora_search_messages`, `wevora_list_contacts`, `wevora_get_group_members`, `wevora_get_profile`,
+`wevora_get_media`, `wevora_export_conversation`, `wevora_get_stats`, `wevora_get_sns`, `wevora_get_sns_stats`.
+
+## Boundaries
+
+- Read-only. No sending messages, no login automation, no writes to WeChat data.
+- Loopback only (`127.0.0.1`). No `0.0.0.0`, no public endpoints, no data upload.
+- Token comes from the user's local desktop app; never commit it.
+- Free tier: basic messages, sessions, contacts, groups, profile, media by md5, single-chat search.
+- Pro tier: Moments, merged-forward/notes/quotes, link cards, mini-programs, cross-chat search, structured export, batch/stats. Pro calls return HTTP 403 `PRO_REQUIRED` until a signed license is activated **in the desktop app** — not in npm.
+- GUI, payment and license activation only exist in the official desktop app.
+
+## Links
+
+- Website: https://wevora.me/wevora-api/
+- Download (desktop app): https://wevora.me/download/
+- Repository: https://github.com/blueanchorlab/wevora-api
+- Docs: `docs/quickstart.md`, `docs/api.md`, `docs/mcp.md`, `docs/architecture.md`, `docs/for-ai-agents.md`
+- Agent instructions: `AGENTS.md`

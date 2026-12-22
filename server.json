@@ -1,0 +1,35 @@
+{
+  "$schema": "https://static.modelcontextprotocol.io/schemas/2025-09-29/server.schema.json",
+  "name": "io.github.blueanchorlab/wevora-mcp",
+  "description": "Read-only MCP server for a local WeVora API: let AI agents query your own WeChat data through 127.0.0.1, without uploading anything. Free tier works out of the box; Pro tools unlock via a signed local license.",
+  "version": "0.1.0",
+  "repository": {
+    "url": "https://github.com/blueanchorlab/wevora-api",
+    "source": "github"
+  },
+  "websiteUrl": "https://wevora.me/wevora-api/?utm_source=mcp-registry&utm_medium=registry&utm_campaign=mcp",
+  "packages": [
+    {
+      "registryType": "npm",
+      "identifier": "wevora-mcp",
+      "version": "0.1.0",
+      "transport": {
+        "type": "stdio"
+      },
+      "environmentVariables": [
+        {
+          "name": "WEVORA_API_TOKEN",
+          "description": "Per-install token copied from the WeVora API desktop app (Pro → 接入 Agent → 复制 Token). Not needed with --mock.",
+          "isRequired": false,
+          "isSecret": true
+        },
+        {
+          "name": "WEVORA_API_URL",
+          "description": "Local API base URL. Defaults to http://127.0.0.1:5033. Only change if the desktop app uses another port.",
+          "isRequired": false,
+          "isSecret": false
+        }
+      ]
+    }
+  ]
+}

@@ -1,7 +1,19 @@
 {
   "name": "wevora-mcp",
   "version": "0.1.0",
-  "description": "MCP stdio bridge for a running local WeVora API.",
+  "description": "MCP stdio server that exposes a running local WeVora API to AI agents (Claude, Cursor, ChatGPT desktop, DeepSeek Harness). Read-only; no network egress.",
+  "keywords": [
+    "mcp",
+    "mcp-server",
+    "model-context-protocol",
+    "wechat",
+    "wechat-export",
+    "wevora",
+    "ai-agents",
+    "local-first",
+    "stdio"
+  ],
+  "mcpName": "io.github.blueanchorlab/wevora-mcp",
   "license": "Apache-2.0",
   "type": "module",
   "homepage": "https://wevora.me/wevora-api/?utm_source=github&utm_medium=package&utm_campaign=mcp",
@@ -32,11 +44,16 @@
   "engines": {
     "node": ">=20.19.0"
   },
+  "publishConfig": {
+    "access": "public"
+  },
   "scripts": {
-    "build": "tsc -p tsconfig.json"
+    "build": "tsc -p tsconfig.json",
+    "prepack": "npm run build"
   },
   "dependencies": {
     "@modelcontextprotocol/sdk": "^1.32.3",
-    "wevora-agent-sdk": "0.1.0"
+    "wevora-agent-sdk": "0.1.0",
+    "wevora-mock-api": "0.1.0"
   }
 }

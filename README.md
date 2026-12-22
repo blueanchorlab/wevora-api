@@ -10,6 +10,8 @@
 
 `Apache-2.0` · `OpenAPI 3.1` · `TypeScript SDK` · `MCP` · `local-first`
 
+<sub>English: [README.en.md](README.en.md) · Agent 说明：[AGENTS.md](AGENTS.md) · 机器可读摘要：[llms.txt](llms.txt)</sub>
+
 </div>
 
 ---
@@ -102,7 +104,32 @@ SDK 目前从本仓库源码构建（`packages/sdk-ts/dist`）。首发时 npm �
 }
 ```
 
-需要先在本仓库运行 `npm install && npm run build`。[examples/mcp-config.example.json](examples/mcp-config.example.json) 是同一份模板。
+### 一行安装（npm，推荐）
+
+```jsonc
+{
+  "mcpServers": {
+    "wevora": {
+      "command": "npx",
+      "args": ["-y", "wevora-mcp@0.1.0"],
+      "env": {
+        "WEVORA_API_TOKEN": "<from the official app>"
+        // macOS 官方版默认 5034：另加 "WEVORA_API_URL": "http://127.0.0.1:5034"
+      }
+    }
+  }
+}
+```
+
+**不用微信、不用 Token 先试通接线**（合成数据，只监听 127.0.0.1）：
+
+```jsonc
+{ "mcpServers": { "wevora": { "command": "npx", "args": ["-y", "wevora-mcp@0.1.0", "--mock"] } } }
+```
+
+从源码运行（开发/离线）：先 `npm install && npm run build`，再把上面的 `command`/`args` 换成
+`"command": "node"`、`"args": ["<ABSOLUTE_PATH_TO_REPO>/packages/mcp-server/dist/cli.js"]`。
+[examples/mcp-config.example.json](examples/mcp-config.example.json) 是同一份模板。
 
 **14 个只读 MCP 工具**：`wevora_health`、`wevora_status`、`wevora_features`、`wevora_list_sessions`、`wevora_get_messages`、`wevora_search_messages`、`wevora_list_contacts`、`wevora_get_group_members`、`wevora_get_profile`、`wevora_get_media`、`wevora_export_conversation`、`wevora_get_stats`、`wevora_get_sns`、`wevora_get_sns_stats`。详细参数与权限说明见 [docs/mcp.md](docs/mcp.md)。
 
@@ -147,7 +174,9 @@ npm run test:live-mock      # 自包含的 quickstart 演示
 - [架构与范围说明](docs/architecture.md)
 - [API 契约与错误模型](docs/api.md)
 - [MCP 接入与工具](docs/mcp.md)
+- [给 AI Agent 的接入说明](docs/for-ai-agents.md)（Agent 执行用，含错误处理与人话解释）
 - [发布前清单](docs/launch-checklist.md)（维护者）
+- Agent 仓库约定：[AGENTS.md](AGENTS.md) · 机器可读摘要：[llms.txt](llms.txt) · English：[README.en.md](README.en.md)
 - [变更记录](CHANGELOG.md) · [贡献指南](CONTRIBUTING.md) · [安全政策](SECURITY.md) · [行为准则](CODE_OF_CONDUCT.md) · [商标政策](TRADEMARK.md)
 
 ## 许可证

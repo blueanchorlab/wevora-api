@@ -10,6 +10,8 @@ npm run build
 # 在 MCP 客户端配置中把 command 指向 node，args 指向本仓库绝对路径下的 dist/cli.js
 ```
 
+已从 npm 安装（`npx -y wevora-mcp@0.1.0`）时不需要上面的构建步骤，直接写客户端配置即可。
+
 ```jsonc
 {
   "mcpServers": {
@@ -23,6 +25,19 @@ npm run build
   }
 }
 ```
+
+### 零配置试用：`--mock`
+
+```bash
+node packages/mcp-server/dist/cli.js --mock
+# 或（npm 发布后）：npx -y wevora-mcp@0.1.0 --mock
+```
+
+`--mock` 会在进程内启动 `wevora-mock-api`（只监听 `127.0.0.1` 的随机端口），再照常以 stdio 提供 14 个工具：
+
+- **不读取微信、不需要 Token、不访问外网**，合成数据固定 `tier=pro`；
+- 用来验证客户端接线、给目录做"可试用"、跑 CI；
+- 想验证免费档的 `PRO_REQUIRED`，单独起 `npm run mock -- --tier free` 并把 `WEVORA_API_URL` 指过去。
 
 环境变量：
 

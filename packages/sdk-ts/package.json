@@ -1,7 +1,17 @@
 {
   "name": "wevora-agent-sdk",
   "version": "0.1.0",
-  "description": "Typed TypeScript client for the local WeVora API.",
+  "description": "Typed TypeScript client for the local WeVora API (127.0.0.1), generated from the OpenAPI 3.1 contract.",
+  "keywords": [
+    "wevora",
+    "wechat",
+    "wechat-export",
+    "typescript",
+    "sdk",
+    "openapi",
+    "ai-agents",
+    "local-first"
+  ],
   "license": "Apache-2.0",
   "type": "module",
   "homepage": "https://wevora.me/wevora-api/?utm_source=github&utm_medium=package&utm_campaign=sdk",
@@ -29,7 +39,11 @@
   "engines": {
     "node": ">=20.19.0"
   },
+  "publishConfig": {
+    "access": "public"
+  },
   "scripts": {
-    "build": "tsc -p tsconfig.json"
+    "build": "tsc -p tsconfig.json",
+    "prepack": "npm run build"
   }
 }
