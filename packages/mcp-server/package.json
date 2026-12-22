@@ -1,7 +1,7 @@
 {
   "name": "wevora-mcp",
   "version": "0.1.0",
-  "description": "MCP stdio server that exposes a running local WeVora API to AI agents (Claude, Cursor, ChatGPT desktop, DeepSeek Harness). Read-only; no network egress.",
+  "description": "MCP stdio server that exposes a running local WeVora API to AI agents. Read-only; loopback-only; no network egress.",
   "keywords": [
     "mcp",
     "mcp-server",
