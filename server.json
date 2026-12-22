@@ -1,7 +1,7 @@
 {
-  "$schema": "https://static.modelcontextprotocol.io/schemas/2025-09-29/server.schema.json",
+  "$schema": "https://static.modelcontextprotocol.io/schemas/2025-12-11/server.schema.json",
   "name": "io.github.blueanchorlab/wevora-mcp",
-  "description": "Read-only MCP server for a local WeVora API: let AI agents query your own WeChat data through 127.0.0.1, without uploading anything. Free tier works out of the box; Pro tools unlock via a signed local license.",
+  "description": "Read-only MCP server for your local WeVora API: query your own WeChat data via 127.0.0.1.",
   "version": "0.1.0",
   "repository": {
     "url": "https://github.com/blueanchorlab/wevora-api",
@@ -33,3 +33,4 @@
     }
   ]
 }
+

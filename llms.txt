@@ -58,6 +58,11 @@ macOS users must set `WEVORA_API_URL=http://127.0.0.1:5034`.
 - Pro tier: Moments, merged-forward/notes/quotes, link cards, mini-programs, cross-chat search, structured export, batch/stats. Pro calls return HTTP 403 `PRO_REQUIRED` until a signed license is activated **in the desktop app** — not in npm.
 - GUI, payment and license activation only exist in the official desktop app.
 
+## Registry
+
+- Official MCP Registry: `io.github.blueanchorlab/wevora-mcp@0.1.0` (https://registry.modelcontextprotocol.io/v0/servers?search=wevora)
+- npm: https://www.npmjs.com/package/wevora-mcp · https://www.npmjs.com/package/wevora-agent-sdk · https://www.npmjs.com/package/wevora-mock-api
+
 ## Links
 
 - Website: https://wevora.me/wevora-api/

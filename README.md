@@ -8,7 +8,7 @@
 
 [官网](https://wevora.me/wevora-api/?utm_source=github&utm_medium=readme&utm_campaign=open_source) · [官方下载](https://wevora.me/download/?utm_source=github&utm_medium=readme&utm_campaign=download) · [Pro 方案](https://wevora.me/wevora-api/?utm_source=github&utm_medium=readme&utm_campaign=pro#tier-title) · [快速开始](#快速开始)
 
-`Apache-2.0` · `OpenAPI 3.1` · `TypeScript SDK` · `MCP` · `local-first`
+`Apache-2.0` · `OpenAPI 3.1` · `TypeScript SDK` · `MCP` · `local-first` · [MCP Registry](https://registry.modelcontextprotocol.io/v0/servers?search=wevora)
 
 <sub>English: [README.en.md](README.en.md) · Agent 说明：[AGENTS.md](AGENTS.md) · 机器可读摘要：[llms.txt](llms.txt)</sub>
 
