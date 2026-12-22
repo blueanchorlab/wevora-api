@@ -79,7 +79,7 @@ node examples/quickstart.mjs
 
 ## 4. 在代码中使用 SDK
 
-本仓库构建后的入口是 `packages/sdk-ts/dist/index.js`。外部项目也可以把 `packages/sdk-ts` 链接为本地依赖；npm 包名 `wevora-agent-sdk`（首发时发布到 npm）。
+本仓库构建后的入口是 `packages/sdk-ts/dist/index.js`。外部项目也可以把 `packages/sdk-ts` 链接为本地依赖；npm 包名 `wevora-agent-sdk`（已发布到 npm，v0.1.0）。
 
 ```ts
 import { WevoraApiError, WevoraClient } from "./packages/sdk-ts/dist/index.js";

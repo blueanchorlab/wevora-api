@@ -83,7 +83,7 @@ try {
 }
 ```
 
-SDK 目前需从本仓库源码构建（`packages/sdk-ts/dist`）。发布到 npm 后，包名为 `wevora-agent-sdk` 与 `wevora-mcp`；若 npm 上尚不可见，请使用上面的源码构建方式。
+SDK 与 MCP 已发布到 npm：`wevora-agent-sdk@0.1.0`、`wevora-mcp@0.1.0`、`wevora-mock-api@0.1.0`，可直接 `npm install` / `npx` 使用；也可从本仓库源码构建（`packages/sdk-ts/dist`）。
 
 ## 用 MCP 接入 AI 客户端
 

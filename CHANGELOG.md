@@ -4,6 +4,11 @@ All notable changes are documented here. Format inspired by Keep a Changelog; ve
 
 ## [Unreleased]
 
+### Published
+
+- **2026-12-22**: `wevora-agent-sdk@0.1.0`, `wevora-mcp@0.1.0` and `wevora-mock-api@0.1.0` were published to npm (`--access public`). `npx -y wevora-mcp@0.1.0 --mock` verified end-to-end from a clean cache (14 tools, synthetic health/sessions).
+- Repository metadata: Homepage → https://wevora.me/wevora-api/ ; topics set; GitHub Release `v0.1.0`.
+
 ### Added
 
 - `wevora-mcp --mock`: zero-config synthetic-data mode (starts `wevora-mock-api` in-process on loopback, serves the same 14 tools; no WeChat, no token). End-to-end stdio test added (`test/mcp-cli-mock.test.mjs`).
@@ -34,3 +39,4 @@ Initial v0.1.0 candidate of the independent open integration layer.
 
 - This repository does not contain the official engine, native binaries, license signing keys, payment code or WeFlow-derived source. Those remain closed-source and must be handled separately.
 - No claim is made that real-world WeChat versions are validated by CI; mock tests are synthetic contract tests. Live integration requires the official app and a lawful token.
+

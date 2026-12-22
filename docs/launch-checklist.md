@@ -44,7 +44,7 @@
 
 ## 3. npm 包（与 GitHub 同批或稍早）
 
-首发包名 `wevora-agent-sdk` 与 `wevora-mcp` 在 2026-12-18 检查时在 npm registry 上未被占用；**先再次确认所有权/名称可取**。两个包版本均 `0.1.0`，`wevora-mcp` 精确依赖 `wevora-agent-sdk@0.1.0`。在发布前确认 `packages/*/LICENSE` 副本、README、`files` 列表与 package metadata（repository/homepage 可指向真实官方 GitHub/官网）。
+**2026-12-22 已发布**：`wevora-agent-sdk@0.1.0`、`wevora-mcp@0.1.0`、`wevora-mock-api@0.1.0` 均已上线 npm（`wevora-mcp` 精确依赖 SDK 与 mock-api 的 `0.1.0`）。后续发版前先确认 npm 2FA / 授权 token 有效，并按顺序发布（SDK、mock-api → MCP）。在发布前确认 `packages/*/LICENSE` 副本、README、`files` 列表与 package metadata（repository/homepage 可指向真实官方 GitHub/官网）。
 
 ```bash
 npm ci
@@ -102,3 +102,4 @@ node scripts/validate-openapi.mjs
 ```
 
 期望：OpenAPI `17 GET operations`；测试全通过（当前 23 项）；没有需要真实微信/token 的测试步骤。
+
