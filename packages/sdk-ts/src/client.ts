@@ -144,7 +144,7 @@ export class WevoraClient {
   #requireToken(): string {
     if (!this.#token) {
       throw new WevoraConfigError(
-        "缺少 WeVora API token。安装应用后从应用里复制 token，并设置为 WEVORA_API_TOKEN（或构造 WevoraClient 时传入 token）",
+        "缺少 WeVora API token。安装应用后从应用里复制 token，并设置到环境变量 WEVORA_API_TOKEN（或构造 WevoraClient 时传入 token）",
       );
     }
     return this.#token;
@@ -188,7 +188,7 @@ export class WevoraClient {
         );
       }
       throw new WevoraNetworkError(
-        `无法连接 WeVora API（${this.baseUrl}）。请确认官方应用已启动，并且 baseUrl/token 正确`,
+        `无法连接 WeVora API（${this.baseUrl}）。请确认官方应用已启动，并确认 baseUrl 与 token 正确`,
         "NETWORK_ERROR",
         { cause },
       );
@@ -231,7 +231,7 @@ export class WevoraClient {
     try {
       parsed = JSON.parse(text);
     } catch {
-      throw new WevoraNetworkError("WeVora API 返回了不是合法 JSON 的响应", "INVALID_RESPONSE");
+      throw new WevoraNetworkError("WeVora API 返回的响应不是合法 JSON", "INVALID_RESPONSE");
     }
     if (isRecord(parsed) && parsed.success === false) {
       throw this.#apiError(response.status, parsed, text);

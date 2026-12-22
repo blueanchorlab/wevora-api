@@ -41,7 +41,7 @@ function parseTimeout(raw: string | undefined): number | undefined {
   if (raw === undefined || raw.trim() === "") return undefined;
   const value = Number(raw);
   if (!Number.isFinite(value) || !Number.isInteger(value) || value < 1 || value > 600_000) {
-    fail("WEVORA_TIMEOUT_MS 必须是 1~600000 的整数（毫秒）");
+    fail("WEVORA_TIMEOUT_MS 必须是 1 到 600000 之间的整数（毫秒）");
   }
   return value;
 }

@@ -622,7 +622,7 @@ components:
       content:
         application/json:
           schema: { $ref: '#/components/schemas/ErrorEnvelope' }
-          example: { success: false, error: '该内容需要开通高级版订阅后查看', code: PRO_REQUIRED, feature: pro.export, featureName: 结构化导出, upgrade: true }
+          example: { success: false, error: '该内容需要开通 Pro 订阅后查看', code: PRO_REQUIRED, feature: pro.export, featureName: 结构化导出, upgrade: true }
     NotFound:
       description: Resource not found.
       content:

@@ -11,7 +11,7 @@
 | 要在脚本里调用（Node/TS） | 用 `wevora-agent-sdk`，`new WevoraClient({ token })` |
 | 要付款解锁 Pro | **不要在这里找**：只能打开官方桌面应用 → 订阅页付款 → 回到应用刷新授权 |
 
-**npm 包没有 GUI，也没有支付页面。** 如果用户问"哪里开通高级版"，答案永远是"官方桌面应用"。
+**npm 包没有 GUI，也没有支付页面。** 如果用户问"哪里开通 Pro"，答案永远是"官方桌面应用"。
 
 ## 2. 真实模式的最小步骤
 
@@ -63,3 +63,5 @@ node packages/mcp-server/dist/cli.js --mock
 ## 7. 一句话总结（可直接回给用户）
 
 > 装官方 WeVora API 应用 → 复制本机 Token → 在 AI 客户端里配 `npx -y wevora-mcp` → 免费功能立刻可用；Pro 能力在桌面应用里付费开通后自动解锁。
+
+

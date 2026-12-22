@@ -36,7 +36,7 @@
 ## 分页与时间
 
 - `/messages`：`limit` 必须在 1..1000（越界返回 400，不静默钳制）；`offset ≥ 0`。默认按 `createTime` 倒序；`total` 与 `hasMore` 告诉是否还有下一页。
-- 时间参数使用 Unix 秒；`/messages` 的 `start/end` 也接受 `YYYYMMDD`（按 UTC 00:00 解释）。若用同一个日期作为上下界，想覆盖当天全部消息请把 `end` 设为次日或 Unix 秒。`since/until` 是搜索/朋友圈的过滤命名。
+- 时间参数使用 Unix 秒；`/messages` 的 `start/end` 也接受 `YYYYMMDD`（按 UTC 00:00 解释）。若用同一个日期作为上下界，想覆盖当天全部消息请把 `end` 设为次日（YYYYMMDD）或对应的 Unix 秒。`since/until` 是搜索/朋友圈的过滤命名。
 - `afterSeq`：只返回 `createTime > afterSeq`；响应 `nextSeq` 取本页最大 `createTime`，适合增量同步。没有新消息时 `nextSeq` 可能为 `null`。
 - `/sessions` 分页上限 500/页；`/contacts` 上限 500/页；`/search` 上限 500，跨会话另有 `perSession`、`maxSessions`、`dllBudget`；`/sns` 上限 200/页。不要硬编码页数，按 `total/hasMore/truncated` 判断覆盖度。
 
@@ -93,4 +93,4 @@ try {
 
 - 契约版本 `0.1.0`，Node SDK 0.1.0。API 路径带 `/api/v1/`；破坏性变更应开新主版本并给弃用窗口。
 - 官方应用的真实行为受平台（Windows/macOS）与微信版本影响。SDK/MCP 的 CI 只对合成 mock 做契约回归；与官方应用的真实联调需用户本人安装并授权。
-- 接口范围以官网当前能力表和 `/api/v1/features` 为准。不存在的“收藏 API”（`pro.favorites`）不在契约、SDK、MCP、mock 中承诺。
+- 接口范围以官网当前能力表和 `/api/v1/features` 为准。契约、SDK、MCP 和 mock 均不承诺“收藏 API”（`pro.favorites`）。

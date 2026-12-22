@@ -59,7 +59,7 @@ export function formatToolError(error: unknown): CallToolResult {
   let text: string;
   if (error instanceof WevoraApiError) {
     if (error.isUpgradeRequired) {
-      const name = error.featureName ?? error.feature ?? "高级功能";
+      const name = error.featureName ?? error.feature ?? "Pro 功能";
       text = `🔒 ${name} 需要 WeVora Pro 订阅（PRO_REQUIRED）。基础功能仍然可用。\n升级说明：${PRO_URL}\n服务端信息：${error.apiMessage}`;
     } else if (error.code === "INVALID_TOKEN") {
       text = "WeVora API 拒绝了本机 Token（INVALID_TOKEN）。请从官方应用重新复制 token，并更新 WEVORA_API_TOKEN 后重启 MCP 客户端。";
@@ -103,7 +103,7 @@ export const TOOL_DEFINITIONS: Tool[] = [
   {
     name: "wevora_health",
     title: "WeVora API 探活",
-    description: "【免费】检查本机 WeVora API 是否在运行（GET /health）。返回版本、运行时长和数据库是否连接。",
+    description: "【免费】检查本机 WeVora API 是否在运行（GET /health）。返回版本、运行时长和数据库连接状态。",
     inputSchema: { type: "object", properties: {}, additionalProperties: false },
     annotations: READ_ONLY,
   },
@@ -124,14 +124,14 @@ export const TOOL_DEFINITIONS: Tool[] = [
   {
     name: "wevora_list_sessions",
     title: "列出会话",
-    description: "【免费】列出本机会话（最近活跃排序，可按群/公众号/个人筛选）。先用它找到要读取的 wxid。",
+    description: "【免费】列出本机会话（按最近活跃排序，可按群/公众号/个人筛选）。先用它找到要读取的 wxid。",
     inputSchema: { type: "object", properties: SESSION_PROPERTIES, additionalProperties: false },
     annotations: READ_ONLY,
   },
   {
     name: "wevora_get_messages",
     title: "读取会话消息",
-    description: "【免费】读取指定会话的消息，默认按时间倒序。基础消息完整返回；免费档遇到合并转发、笔记、引用、朋友圈等高级内容时只会返回带 pro:true 的占位提示。parsed 结构化字段仅 Pro 返回。",
+    description: "【免费】读取指定会话的消息，默认按时间倒序。基础消息完整返回；免费档遇到合并转发、笔记、引用、链接卡片等 Pro 内容时只会返回带 pro:true 的占位提示。parsed 结构化字段仅 Pro 返回。",
     inputSchema: {
       type: "object",
       properties: MESSAGE_PROPERTIES,
@@ -143,7 +143,7 @@ export const TOOL_DEFINITIONS: Tool[] = [
   {
     name: "wevora_search_messages",
     title: "搜索消息",
-    description: "【免费/高级】提供 wxid 时在单个会话内搜索关键词（免费，base.search）；省略 wxid 时跨会话搜索（Pro: pro.searchGlobal），免费档会返回清晰的 PRO_REQUIRED 提示。",
+    description: "【免费 / Pro】传入 wxid 时在单个会话内搜索关键词（免费，base.search）；省略 wxid 时跨会话搜索（Pro: pro.searchGlobal），免费档会返回清晰的 PRO_REQUIRED 提示。",
     inputSchema: {
       type: "object",
       properties: {
@@ -165,7 +165,7 @@ export const TOOL_DEFINITIONS: Tool[] = [
   {
     name: "wevora_list_contacts",
     title: "列出联系人",
-    description: "【免费】列出联系人与资料，可按昵称、备注、别名或 wxid 模糊过滤（GET /api/v1/contacts）。",
+    description: "【免费】列出联系人及其资料，可按昵称、备注、别名或 wxid 模糊过滤（GET /api/v1/contacts）。",
     inputSchema: {
       type: "object",
       properties: {
@@ -180,7 +180,7 @@ export const TOOL_DEFINITIONS: Tool[] = [
   {
     name: "wevora_get_group_members",
     title: "列出群成员",
-    description: "【免费】获取一个微信群（wxid 以 @chatroom 结尾）的成员、群昵称和群主标记。",
+    description: "【免费】获取一个微信群（wxid 以 @chatroom 结尾）的成员列表，以及各成员的群昵称和群主标记。",
     inputSchema: {
       type: "object",
       properties: { wxid: { type: "string", description: "群聊 id（@chatroom）" } },
@@ -203,7 +203,7 @@ export const TOOL_DEFINITIONS: Tool[] = [
   {
     name: "wevora_get_media",
     title: "读取本地图片",
-    description: "【免费】按 md5 从本机缓存解密并返回一张图片（MCP image content block）。原图需微信已在本地缓存；失败时会把服务端错误如实返回，不会用缩略图冒充原图。",
+    description: "【免费】按 md5 从本机缓存解密并返回一张图片（MCP image content block）。原图需已由微信缓存在本地；失败时会把服务端错误如实返回，不会用缩略图冒充原图。",
     inputSchema: {
       type: "object",
       properties: {
@@ -219,7 +219,7 @@ export const TOOL_DEFINITIONS: Tool[] = [
   {
     name: "wevora_export_conversation",
     title: "导出会话",
-    description: "【高级 Pro】把整段会话导出为 JSON 或 Markdown（pro.export）。免费档会得到 PRO_REQUIRED 提示。默认最多 1000 条；更早消息请用 start/end 分段。",
+    description: "【Pro】把整段会话导出为 JSON 或 Markdown（pro.export）。免费档会得到 PRO_REQUIRED 提示。默认导出 1000 条，最多 5000 条；更早消息请用 start/end 分段导出。",
     inputSchema: {
       type: "object",
       properties: {
@@ -237,7 +237,7 @@ export const TOOL_DEFINITIONS: Tool[] = [
   {
     name: "wevora_get_stats",
     title: "消息统计",
-    description: "【高级 Pro】统计会话或账号的消息类型、日/时段分布、发送者排行等（pro.batch）。不传 wxid 为账号级抽样；响应带 sampling 说明，勿把抽样当全量。",
+    description: "【Pro】统计会话或账号的消息类型、日/时段分布、发送者排行等（pro.batch）。不传 wxid 时按账号级抽样；响应带 sampling 说明，勿把抽样当全量。",
     inputSchema: {
       type: "object",
       properties: {
@@ -254,7 +254,7 @@ export const TOOL_DEFINITIONS: Tool[] = [
   {
     name: "wevora_get_sns",
     title: "朋友圈时间线",
-    description: "【高级 Pro】读取朋友圈时间线、正文、媒体、外链及发帖人（pro.sns）。免费档会得到 PRO_REQUIRED 提示。",
+    description: "【Pro】读取朋友圈时间线及其正文、媒体、外链和发帖人信息（pro.sns）。免费档会得到 PRO_REQUIRED 提示。",
     inputSchema: {
       type: "object",
       properties: {
@@ -272,7 +272,7 @@ export const TOOL_DEFINITIONS: Tool[] = [
   {
     name: "wevora_get_sns_stats",
     title: "朋友圈统计",
-    description: "【高级 Pro】朋友圈发帖数、发帖人数、时间跨度、带媒体/链接占比和发帖人排行（pro.sns）。",
+    description: "【Pro】统计朋友圈发帖数、发帖人数、时间跨度、带媒体/链接占比和发帖人排行（pro.sns）。",
     inputSchema: { type: "object", properties: {}, additionalProperties: false },
     annotations: READ_ONLY,
   },

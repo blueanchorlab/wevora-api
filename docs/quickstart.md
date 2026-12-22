@@ -3,7 +3,7 @@
 ## 1. 环境与获取
 
 - Node.js **20.19+**（建议 24 LTS）；npm 10+。
-- Windows x64、macOS、Linux 都可运行本仓库的开发工具；官方 WeVora API 桌面应用支持 Windows 10/11 与 macOS 12+ Apple 芯片（以官网下载页为准）。
+- Windows x64、macOS、Linux 都可运行本仓库的开发工具；官方 WeVora API 桌面应用支持 Windows 10/11 与 macOS 12+（Apple 芯片）（以官网下载页为准）。
 - 从 GitHub 仓库页面将本仓库克隆到本地空目录。不要复制商业产品目录中的文件到本仓库。
 
 ```bash
@@ -15,7 +15,7 @@ npm run build
 npm test
 ```
 
-`npm test` 不需要微信、真实 token 或网络服务，它只启动本机临时 mock；默认约 2 秒级别完成。首次 `npm install` 需要能访问 npm registry。
+`npm test` 不需要微信、真实 token 或网络服务，它只启动本机临时 mock；通常约 2 秒即可完成。首次 `npm install` 需要能访问 npm registry。
 
 ## 2. 离线合成演示
 
@@ -65,7 +65,7 @@ export WEVORA_API_TOKEN="<token from the official app>"
 node examples/quickstart.mjs
 ```
 
-真实模式只打印计数与状态，不打印聊天正文。SDK 的 `health()` 不要求 token；其余调用都会带 `Authorization: Bearer <token>`。SDK 会拒绝非回环 `baseUrl`，避免 token 被发到远端；只使用 `GET`，不修改数据。真实的 token 验证、数据库读取和 Pro 权限判定都在官方应用内完成，本仓库只做接口客户端。
+真实模式只打印计数与状态，不打印聊天正文。SDK 的 `health()` 不要求 token；其余调用都会带 `Authorization: Bearer <token>`。SDK 会拒绝非回环 `baseUrl`，避免 token 被发到远端；只使用 `GET`，不修改数据。真实的 token 验证、数据库读取和 Pro 权限判定都在官方应用内完成，本仓库只提供接口客户端。
 
 报错排障：
 
@@ -74,12 +74,12 @@ node examples/quickstart.mjs
 | `NETWORK_ERROR` / 无法连接 | 官方 WeVora API 应用是否在运行？是否在同一台机器？`WEVORA_API_URL` 是否 http://127.0.0.1:5033？ |
 | `INVALID_TOKEN`（401） | 从官方应用重新复制 token，确认没有多余空格/引号；更新 MCP 的 `env` 后重启客户端 |
 | `DB_NOT_CONNECTED`（409） | 先在官方应用内把本地数据库连接完成 |
-| `PRO_REQUIRED`（403） | 你的档位没有该 Pro 功能；基础接口仍可用。可在应用/官网查看升级，公开 SDK 不绕过授权 |
+| `PRO_REQUIRED`（403） | 你的档位没有该 Pro 功能；基础接口仍可用。可在应用或官网查看升级方式，公开 SDK 不绕过授权 |
 | `MEDIA_UNAVAILABLE` / `ORIGINAL_NOT_READY` | 图片密钥未就绪或原图未缓存；不是 SDK 的故障，按错误消息在官方应用中处理 |
 
 ## 4. 在代码中使用 SDK
 
-本仓库构建后的入口是 `packages/sdk-ts/dist/index.js`。外部项目也可以把 `packages/sdk-ts` 链接为本地依赖；npm 包名 `wevora-agent-sdk`（首发时发布）。
+本仓库构建后的入口是 `packages/sdk-ts/dist/index.js`。外部项目也可以把 `packages/sdk-ts` 链接为本地依赖；npm 包名 `wevora-agent-sdk`（首发时发布到 npm）。
 
 ```ts
 import { WevoraApiError, WevoraClient } from "./packages/sdk-ts/dist/index.js";
@@ -129,13 +129,13 @@ try {
 }
 ```
 
-`WEVORA_API_TOKEN` 必填；`WEVORA_API_URL` 默认 `http://127.0.0.1:5033`；`WEVORA_TIMEOUT_MS` 默认 30000。完整工具列表见 [mcp.md](mcp.md)。生产客户端建议使用官方签名应用 + 本仓库 MCP 的组合；不要将 mock 的演示 token 写进真实客户端配置。
+`WEVORA_API_TOKEN` 必填；`WEVORA_API_URL` 默认 `http://127.0.0.1:5033`；`WEVORA_TIMEOUT_MS` 默认 30000。完整工具列表见 [mcp.md](mcp.md)。生产环境建议使用官方签名应用 + 本仓库 MCP 的组合；不要将 mock 的演示 token 写进真实客户端配置。
 
 ## 6. 哪些测试覆盖什么
 
 - `test/mock-api.test.mjs`：真实 HTTP mock 的鉴权、分页、过滤、分层占位/`PRO_REQUIRED`、二进制、导出、统计、SSE 等契约行为。
 - `test/sdk.test.mjs`：配置安全校验、所有 typed 方法、错误类型、SSE 消费、网络错误。
 - `test/mcp.test.mjs`：真实官方 MCP SDK 的 `tools/list`、`tools/call`、图片 content block、Pro 错误文本、错误输入、CLI 缺少 token 的失败方式。
-- `scripts/validate-openapi.mjs`：YAML、17 个 GET operation、`$ref`、required 字段、只读、回环服务器、无 `nullable` 的轻量 lint。
+- `scripts/validate-openapi.mjs`：校验 YAML、17 个 GET operation、`$ref`、required 字段、只读、回环服务器、无 `nullable` 的轻量 lint。
 
 这些测试**不验证**官方应用在所有微信版本上的真实数据完整性。真实环境验收需要官方应用 + 你自己的 token + 合法的数据授权；不要把真实聊天内容写进测试或 issue。

@@ -180,3 +180,4 @@ test("wrong-token errors are human-readable and do not echo the secret", async (
     await server.close().catch(() => {});
   }
 });
+

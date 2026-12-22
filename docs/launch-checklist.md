@@ -11,7 +11,7 @@
 
 ## 1. GitHub：创建公开仓库
 
-1. 发布目标：`blueanchorlab/wevora-api`。该账号用于独立开源身份；官网互链前确认该账号会长期维护，后续可考虑迁移到正式组织。
+1. 发布目标：`blueanchorlab/wevora-api`。该账号用于独立开源身份；官网互链前确认该账号会长期运营（或由专人维护），后续可考虑迁移到正式组织。
 2. 把仓库的 About → Website 设为 `https://wevora.me/wevora-api/`；Description 建议：
    `Open SDK, MCP bridge, OpenAPI contract and synthetic mock for the local WeVora API (Apache-2.0).`
 3. Topics 建议：`mcp`, `model-context-protocol`, `openapi`, `typescript-sdk`, `local-first`, `ai-agents`, `wechat`, `wevora`。不要加误导性的“全开源/腾讯官方”标签。
@@ -29,7 +29,7 @@
    - 本地运行 gitleaks 或 trufflehog 扫描整个仓库（含历史）；
    - 确认没有任何真实 token、私钥、`.env` 或真实聊天内容；`wevora_demo_token` 只应出现在 mock 与文档示例里。
    - CI 可加 secret scanning（如允许第三方 Action），或至少在每次 release 前本地跑一次。
-7. 如果之前误推过密钥/数据：立即 rotate 再处理历史，不要只删最新提交。
+7. 如果之前误推过密钥/数据：立即轮换（rotate）再处理历史，不要只删最新提交。
 
 ## 2. Release 与官网链接
 
@@ -44,7 +44,7 @@
 
 ## 3. npm 包（与 GitHub 同批或稍早）
 
-首发包名 `wevora-agent-sdk` 与 `wevora-mcp` 在 2026-12-18 检查时未在 npm registry 占用；**先再次确认所有权/名称可取**。两个包版本均 `0.1.0`，`wevora-mcp` 精确依赖 `wevora-agent-sdk@0.1.0`。在发布前确认 `packages/*/LICENSE` 副本、README、`files` 列表与 package metadata（repository/homepage 可指向真实官方 GitHub/官网）。
+首发包名 `wevora-agent-sdk` 与 `wevora-mcp` 在 2026-12-18 检查时在 npm registry 上未被占用；**先再次确认所有权/名称可取**。两个包版本均 `0.1.0`，`wevora-mcp` 精确依赖 `wevora-agent-sdk@0.1.0`。在发布前确认 `packages/*/LICENSE` 副本、README、`files` 列表与 package metadata（repository/homepage 可指向真实官方 GitHub/官网）。
 
 ```bash
 npm ci
@@ -60,7 +60,7 @@ npm publish -w wevora-agent-sdk --access public
 npm publish -w wevora-mcp --access public
 ```
 
-发布后从干净临时目录验证 `npx -y wevora-mcp@0.1.0`（配置有效 token 时才真正启动）与 `npm install wevora-agent-sdk`，再更新 README 的“目前从源码构建，npm 首次发布后可用”措辞和 npm 徽标（如加）。不要把 `.tgz` 提交进 Git。
+发布后从干净临时目录验证 `npx -y wevora-mcp@0.1.0`（配置有效 token 时才真正启动）与 `npm install wevora-agent-sdk`，再更新 README 的“目前从源码构建，npm 首次发布后可用”措辞和 npm 徽标（如添加）。不要把 `.tgz` 提交进 Git。
 
 ## 4. 官网 wevora.me staging 改造（源码已落盘）
 
@@ -83,12 +83,12 @@ npm publish -w wevora-mcp --access public
 | 官网 `/open-source/` → GitHub | `<WEVORA_OPEN_SOURCE_REPO_URL>`（不带 UTM，GitHub 端看 Referrer） | 官网访客→源码 |
 | 官网下载页/API 页→GitHub | 同上 | 下载/API 用户发现源码 |
 
-**注意实际锚点**：WeVora API 页的价格区 id 是 `#tier-title`，不存在 `#pricing`（官网首页的 `/#pricing` 是客户端价格）。所有 UTM 参数放在 `?` 后，hash 放最后。
+**注意实际锚点**：WeVora API 页的价格区 id 是 `#tier-title`，不存在 `#pricing`（官网首页的 `/#pricing` 是客户端产品价格）。所有 UTM 参数放在 `?` 后，hash 放最后。
 
 ## 5. 发布后 48 小时与 8–12 周
 
 - 48h：保证 issue 有回应；不承诺做不到的 SLA。观察是否有人误以为完整引擎开源，及时在 README 顶部解释。
-- 1 周：检查入口链接、npm 安装、Windows/macOS 至少一位真实用户用官方 API + MCP 跑通；收集外部 issue/PR。
+- 1 周：检查入口链接、npm 安装、在 Windows 和 macOS 上各至少有一位真实用户用官方 API + MCP 跑通；收集外部 issue/PR。
 - 8–12 周：看 GitHub→官网的访问、安装反馈与 issue 质量；根据真实使用情况和维护成本调整节奏，不以 Star 数代替产品质量。
 - 每周至少一次检查密钥/依赖安全、未授权冒名/转载链接；公开仓库永不接收真实聊天数据。
 

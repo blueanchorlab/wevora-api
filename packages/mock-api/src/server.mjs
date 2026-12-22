@@ -47,7 +47,7 @@ const notFound = (message) => new HttpError(404, "NOT_FOUND", message);
 const proRequired = (featureName) => new HttpError(
   403,
   "PRO_REQUIRED",
-  `该内容需要开通高级版订阅后查看：${featureName}`,
+  `该内容需要开通 Pro 订阅后查看：${featureName}`,
   { featureName, upgrade: true },
 );
 
@@ -86,7 +86,7 @@ function intParam(url, name, fallback, min, max) {
   if (raw === null || raw === "") return fallback;
   const n = Number(raw);
   if (!Number.isFinite(n) || !Number.isInteger(n) || n < min || n > max) {
-    throw bad(`参数 ${name} 必须是 ${min}~${max} 的整数`);
+    throw bad(`参数 ${name} 必须是 ${min} 到 ${max} 的整数`);
   }
   return n;
 }
@@ -212,13 +212,13 @@ function featureCatalog(tier) {
     licensed: tier === "pro",
     media: {
       imageDecryptReady: true,
-      note: "图片可下载（`/media/{md5}`，md5 从消息 XML 的 md5=\"...\" 取）；mock 只提供一个合成示例图片",
+      note: "图片可下载（`/media/{md5}`，md5 从消息 XML 的 md5 属性中获取）；mock 只提供一张合成示例图片",
     },
     free: FREE_FEATURES.map((item) => ({ ...item })),
     pro: PRO_FEATURES.map((item) => ({ ...item, unlocked: tier === "pro" })),
     note: tier === "pro"
-      ? "高级功能已开通，全部可用（mock server）。"
-      : "当前是免费版：基础消息可用；高级内容需要开通订阅（mock server）。",
+      ? "Pro 功能已开通，全部可用（mock server）。"
+      : "当前是免费档：基础消息可用；Pro 内容需要开通订阅（mock server）。",
   };
 }
 
@@ -269,7 +269,7 @@ function buildStats({ messages, sessions, sessionsTotal, sessionsScanned, range,
       sessionsTotal: sessionsTotal || sessionsScanned,
       full: !sessionsTotal || sessionsScanned >= sessionsTotal,
       note: sessionsTotal && sessionsScanned < sessionsTotal
-        ? `只扫描了 ${sessionsScanned}/${sessionsTotal} 个会话（按最近活跃排序），结果代表最近活跃部分`
+        ? `只扫描了 ${sessionsScanned}/${sessionsTotal} 个会话（按最近活跃排序），结果仅代表最近活跃的部分会话`
         : "已扫描全部会话",
     },
     ...(range ? { requestedRange: range } : {}),
@@ -318,7 +318,7 @@ function createHandler({ token, tier, startedAt, getPort }) {
     const path = url.pathname.replace(/\/+$/, "") || "/";
     if (req.method !== "GET") {
       res.writeHead(405, { allow: "GET", "content-type": "application/json; charset=utf-8" });
-      res.end(JSON.stringify({ success: false, error: "只读 mock server 仅支持 GET", code: "METHOD_NOT_ALLOWED" }));
+      res.end(JSON.stringify({ success: false, error: "mock server 为只读，仅支持 GET", code: "METHOD_NOT_ALLOWED" }));
       return;
     }
     if (path === "/health") {
@@ -336,7 +336,7 @@ function createHandler({ token, tier, startedAt, getPort }) {
     // intentionally rejected by the mock so examples do not normalize them.
     if (!path.startsWith("/api/v1/")) throw notFound(`没有这个接口：${path}`);
     if (!bearerMatches(req, token)) {
-      throw new HttpError(401, "INVALID_TOKEN", "Token 无效或未提供。请用 Authorization: Bearer <token>");
+      throw new HttpError(401, "INVALID_TOKEN", "Token 无效或未提供。请使用 Authorization: Bearer <token> 请求头");
     }
 
     if (path === "/api/v1/health") {
@@ -354,7 +354,7 @@ function createHandler({ token, tier, startedAt, getPort }) {
             ...(tier === "pro"
               ? { proFeatures: PRO_FEATURES.map((item) => item.feature) }
               : { lockedFeatures: PRO_FEATURES.map((item) => item.feature) }),
-            note: tier === "pro" ? "高级功能已开通（mock）。" : "当前为免费档（mock）。",
+            note: tier === "pro" ? "Pro 功能已开通（mock）。" : "当前为免费档（mock）。",
           },
           db: { connected: true, account: DEMO_PROFILE.account, sessions: DEMO_SESSIONS.length, status: { ok: true } },
         },
@@ -612,9 +612,9 @@ function createHandler({ token, tier, startedAt, getPort }) {
     if (path === "/api/v1/export") {
       requirePro("pro.export", "结构化导出");
       const wxid = clampStr(url.searchParams.get("wxid"));
-      if (!wxid) throw bad("缺少 wxid（要导出哪个会话）");
+      if (!wxid) throw bad("缺少 wxid（要导出的会话 id）");
       const requestedFormat = (clampStr(url.searchParams.get("format")) || "json").toLowerCase();
-      if (!["json", "md", "markdown"].includes(requestedFormat)) throw bad("format 只支持 json 或 md");
+      if (!["json", "md", "markdown"].includes(requestedFormat)) throw bad("format 只支持 json、md 或 markdown");
       const isMd = requestedFormat !== "json";
       const limit = intParam(url, "limit", 1000, 1, 5000);
       const start = rangeParam(url, "start");
@@ -762,7 +762,7 @@ export async function startMockServer(options = {}) {
     });
   });
   const address = server.address();
-  if (!address || typeof address === "string") throw new Error("mock server 没有取得监听端口");
+  if (!address || typeof address === "string") throw new Error("mock server 未获取到监听端口");
   return {
     server,
     host,
