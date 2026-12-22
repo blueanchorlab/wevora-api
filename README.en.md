@@ -39,7 +39,7 @@ node packages/mcp-server/dist/cli.js --mock
 
 1. Install the official **WeVora API** desktop app and connect your local WeChat data.
 2. In the app: *接入 Agent → 复制 Token* (per-install token).
-3. Configure your MCP client (Claude Desktop, Cursor, DeepSeek Harness, any stdio MCP client):
+3. Configure your MCP client (Cursor, DeepSeek Harness, or any AI agent client that speaks stdio MCP):
 
 ```json
 {

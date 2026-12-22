@@ -87,7 +87,7 @@ SDK 与 MCP 已发布到 npm：`wevora-agent-sdk@0.1.0`、`wevora-mcp@0.1.0`、`
 
 ## 用 MCP 接入 AI 客户端
 
-官方 API 应用启动后，可按如下方式配置 MCP 客户端（Claude Desktop、Cursor、ZCode、DeepSeek Harness 等支持 stdio MCP 的客户端）：
+官方 API 应用启动后，可按如下方式配置 MCP 客户端（Cursor、ZCode、DeepSeek Harness 等任意支持 stdio MCP 的 AI Agent 客户端）：
 
 ```jsonc
 {
@@ -175,6 +175,7 @@ npm run test:live-mock      # 自包含的 quickstart 演示
 - [API 契约与错误模型](docs/api.md)
 - [MCP 接入与工具](docs/mcp.md)
 - [给 AI Agent 的接入说明](docs/for-ai-agents.md)（Agent 执行用，含错误处理与人话解释）
+- 教程：[01 MCP 5 分钟接入](docs/tutorials/01-mcp-quickstart.md) · [02 TypeScript SDK 脚本](docs/tutorials/02-sdk-scripting.md) · [03 mock 与 CI](docs/tutorials/03-mock-and-ci.md)
 - [发布前清单](docs/launch-checklist.md)（维护者）
 - Agent 仓库约定：[AGENTS.md](AGENTS.md) · 机器可读摘要：[llms.txt](llms.txt) · English：[README.en.md](README.en.md)
 - [变更记录](CHANGELOG.md) · [贡献指南](CONTRIBUTING.md) · [安全政策](SECURITY.md) · [行为准则](CODE_OF_CONDUCT.md) · [商标政策](TRADEMARK.md)
