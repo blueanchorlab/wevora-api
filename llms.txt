@@ -34,7 +34,7 @@ WEVORA_API_TOKEN=<token from the WeVora API desktop app> node packages/mcp-serve
   "mcpServers": {
     "wevora": {
       "command": "npx",
-      "args": ["-y", "wevora-mcp@0.1.0"],
+      "args": ["-y", "wevora-mcp@0.1.1"],
       "env": { "WEVORA_API_TOKEN": "<token>" }
     }
   }
@@ -60,7 +60,7 @@ macOS users must set `WEVORA_API_URL=http://127.0.0.1:5034`.
 
 ## Registry
 
-- Official MCP Registry: `io.github.blueanchorlab/wevora-mcp@0.1.0` (https://registry.modelcontextprotocol.io/v0/servers?search=wevora)
+- Official MCP Registry: `io.github.blueanchorlab/wevora-mcp@0.1.1` (https://registry.modelcontextprotocol.io/v0/servers?search=wevora)
 - npm: https://www.npmjs.com/package/wevora-mcp · https://www.npmjs.com/package/wevora-agent-sdk · https://www.npmjs.com/package/wevora-mock-api
 
 ## Links
