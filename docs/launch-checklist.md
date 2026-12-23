@@ -44,7 +44,7 @@
 
 ## 3. npm 包（与 GitHub 同批或稍早）
 
-**2026-12-22 已发布**：`wevora-agent-sdk@0.1.0`、`wevora-mcp@0.1.0`、`wevora-mock-api@0.1.0` 均已上线 npm（`wevora-mcp` 精确依赖 SDK 与 mock-api 的 `0.1.0`）。后续发版前先确认 npm 2FA / 授权 token 有效，并按顺序发布（SDK、mock-api → MCP）。在发布前确认 `packages/*/LICENSE` 副本、README、`files` 列表与 package metadata（repository/homepage 可指向真实官方 GitHub/官网）。
+**2026-12-22 首发**：`wevora-agent-sdk@0.1.0`、`wevora-mcp@0.1.0`、`wevora-mock-api@0.1.0` 上线 npm；**2026-12-23 补发** `wevora-mcp@0.1.1`（仅修正 npm 元数据 description 为 agent 中性文案，代码与依赖同 0.1.0；`wevora-mcp` 精确依赖 SDK 与 mock-api 的 `0.1.0`）。后续发版前先确认 npm 2FA / 授权 token 有效，并按顺序发布（SDK、mock-api → MCP）。在发布前确认 `packages/*/LICENSE` 副本、README、`files` 列表与 package metadata（repository/homepage 可指向真实官方 GitHub/官网）。
 
 ```bash
 npm ci
@@ -60,7 +60,7 @@ npm publish -w wevora-agent-sdk --access public
 npm publish -w wevora-mcp --access public
 ```
 
-发布后从干净临时目录验证 `npx -y wevora-mcp@0.1.0`（配置有效 token 时才真正启动）与 `npm install wevora-agent-sdk`，再更新 README 的“目前从源码构建，npm 首次发布后可用”措辞和 npm 徽标（如添加）。不要把 `.tgz` 提交进 Git。
+发布后从干净临时目录验证 `npx -y wevora-mcp@0.1.1`（配置有效 token 时才真正启动）与 `npm install wevora-agent-sdk`，再更新 README 的“目前从源码构建，npm 首次发布后可用”措辞和 npm 徽标（如添加）。不要把 `.tgz` 提交进 Git。
 
 ## 4. 官网 wevora.me staging 改造（源码已落盘）
 
@@ -102,4 +102,3 @@ node scripts/validate-openapi.mjs
 ```
 
 期望：OpenAPI `17 GET operations`；测试全通过（当前 23 项）；没有需要真实微信/token 的测试步骤。
-

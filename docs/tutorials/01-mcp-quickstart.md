@@ -7,7 +7,7 @@
 ## 0. 先试通，不碰真实数据（可选）
 
 ```bash
-npx -y wevora-mcp@0.1.0 --mock
+npx -y wevora-mcp@0.1.1 --mock
 ```
 
 `--mock` 会在本机起一个只监听 `127.0.0.1` 的合成数据 API，再以 stdio 提供 14 个只读工具。
@@ -29,7 +29,7 @@ npx -y wevora-mcp@0.1.0 --mock
   "mcpServers": {
     "wevora": {
       "command": "npx",
-      "args": ["-y", "wevora-mcp@0.1.0"],
+      "args": ["-y", "wevora-mcp@0.1.1"],
       "env": {
         "WEVORA_API_TOKEN": "<从官方应用复制的 Token>"
       }

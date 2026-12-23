@@ -10,7 +10,7 @@ npm run build
 # 在 MCP 客户端配置中把 command 指向 node，args 指向本仓库绝对路径下的 dist/cli.js
 ```
 
-已从 npm 安装（`npx -y wevora-mcp@0.1.0`）时不需要上面的构建步骤，直接写客户端配置即可。
+已从 npm 安装（`npx -y wevora-mcp@0.1.1`）时不需要上面的构建步骤，直接写客户端配置即可。
 
 ```jsonc
 {
@@ -30,7 +30,7 @@ npm run build
 
 ```bash
 node packages/mcp-server/dist/cli.js --mock
-# 或直接用 npm 包：npx -y wevora-mcp@0.1.0 --mock
+# 或直接用 npm 包：npx -y wevora-mcp@0.1.1 --mock
 ```
 
 `--mock` 会在进程内启动 `wevora-mock-api`（只监听 `127.0.0.1` 的随机端口），再照常以 stdio 提供 14 个工具：
@@ -47,7 +47,7 @@ node packages/mcp-server/dist/cli.js --mock
 | `WEVORA_API_URL` | 否 | `http://127.0.0.1:5033` | 必须是回环 HTTP(S) URL，尾随 `/api/v1` 会自动规范化；拒绝远端主机 |
 | `WEVORA_TIMEOUT_MS` | 否 | `30000` | 单次 HTTP 超时毫秒，1..600000 |
 
-`npx -y wevora-mcp@0.1.0` 已可直接使用（2026-12-22 发布到 npm）；离线/开发环境再按上面的 `node` + 本仓库路径方式启动。
+`npx -y wevora-mcp@0.1.1` 已可直接使用（2026-12-22 发布到 npm）；离线/开发环境再按上面的 `node` + 本仓库路径方式启动。
 
 ## 工具清单（14 个，全部只读）
 

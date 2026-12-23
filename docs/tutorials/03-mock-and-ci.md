@@ -26,7 +26,7 @@ Demo bearer token: wevora_demo_token  # 仅用于本地 mock，不是官方 toke
 **姿势 A：一行 `--mock`（进程内起 mock，最省事）**
 
 ```bash
-npx -y wevora-mcp@0.1.0 --mock
+npx -y wevora-mcp@0.1.1 --mock
 ```
 
 **姿势 B：自己起 mock，再让 MCP 指过去**
@@ -36,7 +36,7 @@ npx -y wevora-mcp@0.1.0 --mock
   "mcpServers": {
     "wevora-mock": {
       "command": "npx",
-      "args": ["-y", "wevora-mcp@0.1.0"],
+      "args": ["-y", "wevora-mcp@0.1.1"],
       "env": {
         "WEVORA_API_URL": "http://127.0.0.1:5199",
         "WEVORA_API_TOKEN": "wevora_demo_token"
@@ -75,8 +75,8 @@ await free.close();
 ## 5. CI 里的最小检查清单
 
 ```bash
-npm i wevora-mcp@0.1.0
-npx -y wevora-mcp@0.1.0 --mock --help        # 1. 能启动
+npm i wevora-mcp@0.1.1
+npx -y wevora-mcp@0.1.1 --mock --help        # 1. 能启动
 node -e "require('child_process')"           # 2. 用你的 MCP 客户端连它做一次 listTools
 ```
 

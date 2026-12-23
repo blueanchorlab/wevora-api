@@ -7,7 +7,7 @@
 | 用户的意图 | 走法 |
 |---|---|
 | 想先看看能做什么（没装 WeVora 应用 / 没有 Token） | **合成数据模式**：`node packages/mcp-server/dist/cli.js --mock` |
-| 已装官方桌面应用，想接 Cursor / DSH 等 MCP 客户端 | **真实模式**：在客户端配置里写 `WEVORA_API_TOKEN`，命令用 `npx -y wevora-mcp@0.1.0` |
+| 已装官方桌面应用，想接 Cursor / DSH 等 MCP 客户端 | **真实模式**：在客户端配置里写 `WEVORA_API_TOKEN`，命令用 `npx -y wevora-mcp@0.1.1` |
 | 要在脚本里调用（Node/TS） | 用 `wevora-agent-sdk`，`new WevoraClient({ token })` |
 | 要付款解锁 Pro | **不要在这里找**：只能打开官方桌面应用 → 订阅页付款 → 回到应用刷新授权 |
 

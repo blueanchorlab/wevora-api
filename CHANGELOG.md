@@ -2,6 +2,13 @@
 
 All notable changes are documented here. Format inspired by Keep a Changelog; versions follow SemVer.
 
+## [0.1.1] — 2026-12-23
+
+### Changed
+
+- `wevora-mcp@0.1.1`: republished so the npm package metadata `description` matches the agent-neutral source (`MCP stdio server that exposes a running local WeVora API to AI agents. Read-only; loopback-only; no network egress.`). The 0.1.0 tarball metadata still named specific AI client products; code and dependencies are unchanged from 0.1.0.
+- Docs, install snippets and the MCP Registry entry now point at `wevora-mcp@0.1.1`; `wevora-agent-sdk@0.1.0` and `wevora-mock-api@0.1.0` are unchanged.
+
 ## [Unreleased]
 
 ### Published
@@ -39,4 +46,3 @@ Initial v0.1.0 candidate of the independent open integration layer.
 
 - This repository does not contain the official engine, native binaries, license signing keys, payment code or WeFlow-derived source. Those remain closed-source and must be handled separately.
 - No claim is made that real-world WeChat versions are validated by CI; mock tests are synthetic contract tests. Live integration requires the official app and a lawful token.
-

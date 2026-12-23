@@ -46,7 +46,7 @@ node packages/mcp-server/dist/cli.js --mock
   "mcpServers": {
     "wevora": {
       "command": "npx",
-      "args": ["-y", "wevora-mcp@0.1.0"],
+      "args": ["-y", "wevora-mcp@0.1.1"],
       "env": {
         "WEVORA_API_TOKEN": "<token copied from the app>"
       }
@@ -61,7 +61,7 @@ Optional: `"WEVORA_TIMEOUT_MS": "30000"` (1–600000).
 No token needed to try the wiring:
 
 ```json
-{ "mcpServers": { "wevora": { "command": "npx", "args": ["-y", "wevora-mcp@0.1.0", "--mock"] } } }
+{ "mcpServers": { "wevora": { "command": "npx", "args": ["-y", "wevora-mcp@0.1.1", "--mock"] } } }
 ```
 
 ## The 14 tools (all read-only)

@@ -1,6 +1,6 @@
 {
   "name": "wevora-mcp",
-  "version": "0.1.0",
+  "version": "0.1.1",
   "description": "MCP stdio server that exposes a running local WeVora API to AI agents. Read-only; loopback-only; no network egress.",
   "keywords": [
     "mcp",

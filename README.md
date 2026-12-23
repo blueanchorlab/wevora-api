@@ -83,7 +83,7 @@ try {
 }
 ```
 
-SDK 与 MCP 已发布到 npm：`wevora-agent-sdk@0.1.0`、`wevora-mcp@0.1.0`、`wevora-mock-api@0.1.0`，可直接 `npm install` / `npx` 使用；也可从本仓库源码构建（`packages/sdk-ts/dist`）。
+SDK 与 MCP 已发布到 npm：`wevora-agent-sdk@0.1.0`、`wevora-mcp@0.1.1`、`wevora-mock-api@0.1.0`，可直接 `npm install` / `npx` 使用；也可从本仓库源码构建（`packages/sdk-ts/dist`）。
 
 ## 用 MCP 接入 AI 客户端
 
@@ -111,7 +111,7 @@ SDK 与 MCP 已发布到 npm：`wevora-agent-sdk@0.1.0`、`wevora-mcp@0.1.0`、`
   "mcpServers": {
     "wevora": {
       "command": "npx",
-      "args": ["-y", "wevora-mcp@0.1.0"],
+      "args": ["-y", "wevora-mcp@0.1.1"],
       "env": {
         "WEVORA_API_TOKEN": "<from the official app>"
         // macOS 官方版默认 5034：另加 "WEVORA_API_URL": "http://127.0.0.1:5034"
@@ -124,7 +124,7 @@ SDK 与 MCP 已发布到 npm：`wevora-agent-sdk@0.1.0`、`wevora-mcp@0.1.0`、`
 **不用微信、不用 Token 先试通接线**（合成数据，只监听 127.0.0.1）：
 
 ```jsonc
-{ "mcpServers": { "wevora": { "command": "npx", "args": ["-y", "wevora-mcp@0.1.0", "--mock"] } } }
+{ "mcpServers": { "wevora": { "command": "npx", "args": ["-y", "wevora-mcp@0.1.1", "--mock"] } } }
 ```
 
 从源码运行（开发/离线）：先 `npm install && npm run build`，再把上面的 `command`/`args` 换成
